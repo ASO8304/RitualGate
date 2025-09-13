@@ -1,0 +1,26 @@
+users:
+  aso:
+    sequence:
+      - type: "exec"
+        value: "/home/aso/run_script_test.sh"   # expected executed script path
+        key: "run_script_test"                   # auditctl key label
+        max_delay: 30
+        match_user: "aso"
+      - type: "file"
+        value: "/tmp/alice_trigger.txt"
+        key: "alice_trigger"
+        max_delay: 40
+      - type: "exec"
+        value: "/tmp/alice_step2"
+        key: "alice_step2"
+        max_delay: 30
+
+
+  bob:
+    sequence:
+      - type: "file"
+        value: "/tmp/bob_trigger.txt"
+        max_delay: 20
+      - type: "exec"
+        value: "/home/aso/bob_cmd"
+        max_delay: 30
